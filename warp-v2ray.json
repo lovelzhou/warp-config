@@ -1,0 +1,139 @@
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "dns": {
+    "servers": [
+      "1.1.1.1",
+      "8.8.8.8"
+    ],
+    "queryStrategy": "UseIP"
+  },
+  "inbounds": [
+    {
+      "tag": "socks",
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      }
+    },
+    {
+      "tag": "http",
+      "listen": "127.0.0.1",
+      "port": 10809,
+      "protocol": "http",
+      "settings": {}
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "warp-1",
+      "protocol": "wireguard",
+      "settings": {
+        "secretKey": "wIc/K4bCZ7WWKKkGRag0+pimHI//wZzMOAmzqSJAi2A=",
+        "address": [
+          "172.16.0.2/32",
+          "2606:4700:110:85de:10cc:c667:87d:cc0e/128"
+        ],
+        "peers": [
+          {
+            "publicKey": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+            "endpoint": "162.159.192.214:2408",
+            "keepAlive": 25
+          }
+        ],
+        "mtu": 1280,
+        "reserved": [
+          170,
+          109,
+          190
+        ]
+      }
+    },
+    {
+      "tag": "warp-2",
+      "protocol": "wireguard",
+      "settings": {
+        "secretKey": "wIc/K4bCZ7WWKKkGRag0+pimHI//wZzMOAmzqSJAi2A=",
+        "address": [
+          "172.16.0.2/32",
+          "2606:4700:110:85de:10cc:c667:87d:cc0e/128"
+        ],
+        "peers": [
+          {
+            "publicKey": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+            "endpoint": "162.159.192.184:2408",
+            "keepAlive": 25
+          }
+        ],
+        "mtu": 1280,
+        "reserved": [
+          170,
+          109,
+          190
+        ]
+      }
+    },
+    {
+      "tag": "warp-3",
+      "protocol": "wireguard",
+      "settings": {
+        "secretKey": "wIc/K4bCZ7WWKKkGRag0+pimHI//wZzMOAmzqSJAi2A=",
+        "address": [
+          "172.16.0.2/32",
+          "2606:4700:110:85de:10cc:c667:87d:cc0e/128"
+        ],
+        "peers": [
+          {
+            "publicKey": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+            "endpoint": "162.159.192.227:2408",
+            "keepAlive": 25
+          }
+        ],
+        "mtu": 1280,
+        "reserved": [
+          170,
+          109,
+          190
+        ]
+      }
+    },
+    {
+      "tag": "direct",
+      "protocol": "freedom",
+      "settings": {}
+    },
+    {
+      "tag": "block",
+      "protocol": "blackhole",
+      "settings": {}
+    }
+  ],
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      {
+        "type": "field",
+        "ip": [
+          "geoip:private"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "ip": [
+          "geoip:cn"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "network": "tcp,udp",
+        "outboundTag": "warp-1"
+      }
+    ]
+  }
+}
